@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF7ED;
+  --color-primary: #5444F2;
+  --color-primary-hover: #1921C8;
+  --color-primary-light: #E6EBFF;
+  --color-primary-disabled: #CECBF7;
+  --color-secondary: #22B356;
+  --color-grey-text: #65717C;
+  --color-grey-border: #E1E1E1;
+  --color-grey-dark: #333333;
+  --color-grey-black: #151718;
+  --color-error: #F3564D;
+  --font-family-sans: 'Montserrat', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  background-color: var(--color-cream);
+  color: var(--color-grey-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dual-ring loading spinner matching fetramp */
+@keyframes dual-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-dual-ring {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+}
+
+.loader-dual-ring::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 4px;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary);
+  border-color: var(--color-primary) transparent var(--color-primary) transparent;
+  animation: dual-ring 1.2s linear infinite;
+}
+
+/* Custom scrollbar for chat area */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-grey-border);
+  border-radius: 3px;
+}
+
+/* Markdown prose styles */
+.markdown-body h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.markdown-body h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+  line-height: 1.3;
+}
+
+.markdown-body h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+  line-height: 1.4;
+}
+
+.markdown-body p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.markdown-body li {
+  margin-bottom: 0.25rem;
+  line-height: 1.7;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.markdown-body .inline-code {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--color-grey-border);
+  margin: 1rem 0;
+}
+
+/* Table styles */
+.markdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.markdown-table th {
+  background: var(--color-grey-black);
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+}
+
+.markdown-table th:first-child {
+  border-radius: 8px 0 0 0;
+}
+
+.markdown-table th:last-child {
+  border-radius: 0 8px 0 0;
+}
+
+.markdown-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-grey-border);
+}
+
+.markdown-table tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.markdown-table tr:last-child td:first-child {
+  border-radius: 0 0 0 8px;
+}
+
+.markdown-table tr:last-child td:last-child {
+  border-radius: 0 0 8px 0;
+}
